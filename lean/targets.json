@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-015234-24DC-OpenUnitDiskRootFractionInProbability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "be3ee56e7313a7605963961bdf5527c89c532c1cc6fd4f2bf7ffa4935fa9d941",
+      "source": {
+        "revision": "453ecfe5403d79a398fcdc89550d9e7f6372ee4f",
+        "path": "README.md",
+        "sha256": "13752b513b3944e1f37413576e21388983050126328dd06133361a7536ce5a30",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some unsolved problems (1961), Section V, item 2, printed page 252, the sentence immediately after equation (V.2.2) that specifies the strict interior.",
+        "prior_credit": "Oren Yakir proved the probability estimate. The two Jensen bounds in his proof give convergence in probability for the strict interior."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $R_n(P)$ count the complex roots of $P$ in the open unit disk $\\{z\\in\\mathbb C:|z|<1\\}$, with multiplicity. For every real $\\eta>0$, does the proportion of these polynomials satisfying\n$$\\left|\\frac{R_n(P)}{n}-\\frac12\\right|\\ge\\eta$$\ntend to zero as $n\\to\\infty$? Equivalently, does $R_n(P)/n$ converge in probability to $1/2$?",
+          "title": "Erdős Problem 522: Open unit disk root counts in probability for Littlewood polynomials",
+          "value": "The finite sign ensemble makes the exceptional proportion explicit and specifies exactly which roots count."
+        },
+        "zh": {
+          "statement": "设 $R_n(P)$ 为 $P$ 在开单位圆盘 $\\{z\\in\\mathbb C:|z|<1\\}$ 内的复根个数，按重数计数。对每个实数 $\\eta>0$，满足\n$$\\left|\\frac{R_n(P)}{n}-\\frac12\\right|\\ge\\eta$$\n的多项式占比是否在 $n\\to\\infty$ 时趋于零？等价地，$R_n(P)/n$ 是否依概率收敛到 $1/2$？",
+          "title": "Erdős 问题 522：利特尔伍德多项式开单位圆盘根数的依概率收敛",
+          "value": "以有限符号向量集合表示例外多项式的比例，并明确计数区域为单位圆盘的严格内部。"
+        }
+      }
+    }
+  }
 }
