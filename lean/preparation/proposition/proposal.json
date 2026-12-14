@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "构成 $P(z)=\\sum_{k=0}^{n}\\varepsilon_k z^k$。",
+      "id": "signed-polynomial",
+      "lean_fragment": "let P : Polynomial ℂ :=\n        Finset.sum Finset.univ (fun k : Fin (n + 1) =>\n          Polynomial.monomial k.val (if s k then (1 : ℂ) else -1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, choose uniformly from the $2^{n+1}$ sign vectors $(\\varepsilon_0,\\ldots,\\varepsilon_n)\\in\\{-1,1\\}^{n+1}$",
+      "id": "uniform-sampling",
+      "lean_fragment": "let rootFraction (s : Fin (n + 1) → Bool) : ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $R_n(P)$ 为 $P$ 在开单位圆盘 $\\{z\\in\\mathbb C:|z|<1\\}$ 内的复根个数，按重数计数。",
+      "id": "open-disk-multiplicity",
+      "lean_fragment": "let inDisk : ℂ → Prop := fun z => z ∈ Metric.ball 0 1\n      let roots := @Multiset.filter ℂ inDisk\n        (fun z => Classical.propDecidable (inDisk z)) P.roots",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$R_n(P)/n$",
+      "id": "degree-normalization",
+      "lean_fragment": "(roots.card : ℝ) / (n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $\\eta>0$, does the proportion of these polynomials satisfying\n$$\\left|\\frac{R_n(P)}{n}-\\frac12\\right|\\ge\\eta$$",
+      "id": "fixed-positive-tolerance",
+      "lean_fragment": "∀ η : ℝ, 0 < η →\n  Filter.Tendsto (fun n : ℕ =>\n    let rootFraction (s : Fin (n + 1) → Bool) : ℝ :=\n      let P : Polynomial ℂ :=\n        Finset.sum Finset.univ (fun k : Fin (n + 1) =>\n          Polynomial.monomial k.val (if s k then (1 : ℂ) else -1))\n      let inDisk : ℂ → Prop := fun z => z ∈ Metric.ball 0 1\n      let roots := @Multiset.filter ℂ inDisk\n        (fun z => Classical.propDecidable (inDisk z)) P.roots\n      (roots.card : ℝ) / (n : ℝ)\n    let bad : (Fin (n + 1) → Bool) → Prop :=\n      fun s => η ≤ abs (rootFraction s - (1 / 2 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "的多项式占比是否在",
+      "id": "exceptional-proportion",
+      "lean_fragment": "let badSigns := @Finset.filter (Fin (n + 1) → Bool) bad\n      (fun s => Classical.propDecidable (bad s)) Finset.univ\n    (badSigns.card : ℝ) / ((2 : ℝ) ^ (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tend to zero as $n\\to\\infty$? Equivalently, does $R_n(P)/n$ converge in probability to $1/2$?",
+      "id": "convergence-and-direction",
+      "lean_fragment": "    Filter.atTop (nhds (0 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-91922caf70135f8b5d230e4ae14aff8f81acee2c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement enumerates the equally weighted sign vectors, counts interior roots with multiplicity, and expresses convergence through the limiting proportions of the exceptional sets.",
+      "credit": "Paul Erdős posed the exceptional-proportion question in Some unsolved problems in 1961. Oren Yakir gave an affirmative answer through the inner and outer Jensen bounds in his proof of Theorem 1.",
+      "motivation": "The roots of random Littlewood polynomials concentrate near the unit circle. Erdős asked whether nearly all of these polynomials still have about half of their roots strictly inside it.",
+      "statement": "Let $R_n(P)$ count the complex roots of $P$ in the open unit disk $\\{z\\in\\mathbb C:|z|<1\\}$, with multiplicity. For every real $\\eta>0$, does the proportion of these polynomials satisfying\n$$\\left|\\frac{R_n(P)}{n}-\\frac12\\right|\\ge\\eta$$\ntend to zero as $n\\to\\infty$? Equivalently, does $R_n(P)/n$ converge in probability to $1/2$?",
+      "title": "Erdős Problem 522: Open unit disk root counts in probability for Littlewood polynomials"
+    },
+    "zh": {
+      "contribution": "Lean 陈述枚举等权符号向量，按重数统计开盘内的根，并用每个正阈值对应的例外集合比例趋零来表述依概率收敛。",
+      "credit": "Paul Erdős 在 1961 年的《Some unsolved problems》中提出例外比例问题。Oren Yakir 在定理一的证明中用内侧与外侧的詹森界给出肯定答案。",
+      "motivation": "随机利特尔伍德多项式的根集中在单位圆周附近。Erdős 问的是，在绝大多数这类多项式中，严格位于圆盘内部的根是否仍约占一半。",
+      "statement": "设 $R_n(P)$ 为 $P$ 在开单位圆盘 $\\{z\\in\\mathbb C:|z|<1\\}$ 内的复根个数，按重数计数。对每个实数 $\\eta>0$，满足\n$$\\left|\\frac{R_n(P)}{n}-\\frac12\\right|\\ge\\eta$$\n的多项式占比是否在 $n\\to\\infty$ 时趋于零？等价地，$R_n(P)/n$ 是否依概率收敛到 $1/2$？",
+      "title": "Erdős 问题 522：利特尔伍德多项式开单位圆盘根数的依概率收敛"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-015234-24DC-OpenUnitDiskRootFractionInProbability",
+  "review_scope": {
+    "boundary_cases": "排除圆周上的全部重根。偏差等于阈值的试样计入例外。Lean 允许次数零这个有限前缀，在自然数趋于无穷时最终只使用正次数。",
+    "correspondence": {
+      "conclusion": "所有固定正阈值下，根数除以次数后偏离二分之一至少该阈值的向量比例，均随次数趋于无穷而趋于零。",
+      "correspondence": "两个译文相同的公式经 KaTeX 渲染。Lean 的布尔编码、复数开球及多重集计数依次实现系数范围、严格边界和根重数。筛选基数除以全集基数实现均匀例外比例。",
+      "definitions": "每个正整数 n 的试样是 n+1 个正负一系数。将对应非零复多项式的根按重数过滤，保留到原点距离严格小于一的根。",
+      "hypotheses": "对每一阶使用完整的均匀符号立方体。误差 η 是任意固定正实数，其全称量词在次数极限之外。各次数间无额外概率模型假设。",
+      "reviewer": "site-review-PkOcIe2PxzAqSn9b2PWC2rOFZogkYLs4NyOLCnl3sHA",
+      "scope": "所审为 1114-048 的 weak 子问。式（V.2.2）主问要求同一嵌套序列上几乎处处收敛，现代索引采用闭盘。原版用明确的严格不等式另写概率子问。",
+      "source_statement": "Paul Erdős，1961 年原版印本第 252 页，第 V 节第 2 项，式（V.2.2）紧接的 Here I can not even prove 一句。它询问严格开盘内根数为次数的一半加次线性项是否除去占比趋于零的例外后成立。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。闭盘强定律、径向极限定理和 Yakir 论文提供外部证明依据。题仓正式目标准入与固定候选的证明回执是本站验收依据。",
+    "domains": "次数为自然数，符号为 Fin (n+1) 上的布尔函数，根为复数，阈值、根比例、概率及极限是实数。",
+    "nonvacuity": "每阶都有二的 n+1 次方个系数向量且全都给非零多项式。次数一的圆周根和阈值二分之一给真实的例外样本。",
+    "preparer": "site-publication-91922caf70135f8b5d230e4ae14aff8f81acee2c",
+    "reviewer": "site-review-PkOcIe2PxzAqSn9b2PWC2rOFZogkYLs4NyOLCnl3sHA",
+    "source_sha256": "99e6d2c929485cc181351e34fd89233ac5d3b80a523a1dba1bc9d8d5c99845a7",
+    "target_digest": "be3ee56e7313a7605963961bdf5527c89c532c1cc6fd4f2bf7ffa4935fa9d941"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some unsolved problems (1961), Section V, item 2, printed page 252, the sentence immediately after equation (V.2.2) that specifies the strict interior.",
+    "path": "README.md",
+    "prior_credit": "Oren Yakir proved the probability estimate. The two Jensen bounds in his proof give convergence in probability for the strict interior.",
+    "revision": "91922caf70135f8b5d230e4ae14aff8f81acee2c",
+    "sha256": "99e6d2c929485cc181351e34fd89233ac5d3b80a523a1dba1bc9d8d5c99845a7"
+  },
+  "source_digest": "99e6d2c929485cc181351e34fd89233ac5d3b80a523a1dba1bc9d8d5c99845a7",
+  "sources": {
+    "README.md": {
+      "sha256": "99e6d2c929485cc181351e34fd89233ac5d3b80a523a1dba1bc9d8d5c99845a7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ η : ℝ, 0 < η →\n  Filter.Tendsto (fun n : ℕ =>\n    let rootFraction (s : Fin (n + 1) → Bool) : ℝ :=\n      let P : Polynomial ℂ :=\n        Finset.sum Finset.univ (fun k : Fin (n + 1) =>\n          Polynomial.monomial k.val (if s k then (1 : ℂ) else -1))\n      let inDisk : ℂ → Prop := fun z => z ∈ Metric.ball 0 1\n      let roots := @Multiset.filter ℂ inDisk\n        (fun z => Classical.propDecidable (inDisk z)) P.roots\n      (roots.card : ℝ) / (n : ℝ)\n    let bad : (Fin (n + 1) → Bool) → Prop :=\n      fun s => η ≤ abs (rootFraction s - (1 / 2 : ℝ))\n    let badSigns := @Finset.filter (Fin (n + 1) → Bool) bad\n      (fun s => Classical.propDecidable (bad s)) Finset.univ\n    (badSigns.card : ℝ) / ((2 : ℝ) ^ (n + 1)))\n    Filter.atTop (nhds (0 : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "be3ee56e7313a7605963961bdf5527c89c532c1cc6fd4f2bf7ffa4935fa9d941"
+  },
+  "target_id": "proposition"
+}
