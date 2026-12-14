@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "指数零对应常数项，指数 n 对应最高次项，两端都纳入求和。n 等于零时仍是非零常数，对趋于无穷的陈述无影响。",
+      "clause": "signed-polynomial",
+      "conclusion": "从每个向量得到一个原问所计的多项式。由各阶系数唯一性，读出各系数即可恢复该向量，所以对象之间一一对应。",
+      "definitions": "布尔值 true 与 false 分别映到复数正一和负一。Polynomial.monomial 在次数 k 放入该系数，有限求和给出稿中的复多项式。",
+      "dependencies": "以 Mathlib 的 Fin、Finset.univ、Finset.sum 和 Polynomial.monomial 给出对象和编码。复数正一、负一与零相异。",
+      "hypotheses": "首项和末项在每个符号向量下都为正一或负一。末项系数非零保证次数恰为 n，常数项非零保证零点均非零。",
+      "nonvacuity": "任意 n 都有全为 true 的向量，对应所有系数为正一的多项式。改变任一坐标得到不同多项式，计数对象实际存在。",
+      "quantifiers": "每次取定自然数 n 及一个长度为 n+1 的符号向量。Fin 的每个 k 从零到 n 恰好出现一次，共同构成该向量对应的多项式。",
+      "scope_and_credit": "系数范围来自 Erdős 印本第 V 节第 2 项开头的正负一和紧随式（V.2.2）的求和式。零一是另一个系数变体。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n 为一时全集恰有四项，常数项正负的两种取值在两个最高次系数选择下都出现。Lean 扩到零时仍有两项。",
+      "clause": "uniform-sampling",
+      "conclusion": "Lean 在完整有限类型内定义每个向量的根比例，随后从全集筛取例外，以固定全集大小为分母，恰实现均匀抽样。",
+      "definitions": "Fin (n+1) 到 Bool 的函数由 n+1 次二元选择确定。有限全集含二的 n+1 次方项，逐项同权即每个坐标独立公平。",
+      "dependencies": "Fin 的基数为 n+1，Bool 的基数为二，有限函数类型的基数按底数和指数相乘规律求得。样本权重由此全数分母确定。",
+      "hypotheses": "系数只有两个可能取值，且每个完整向量的权重相同。候选使用全体向量，所以任意给定的 j 个坐标组合都有同样多的补全方式。",
+      "nonvacuity": "全 true 与全 false 总体中均出现，且作为系数向量互异。它们可能有相同根数，仍应作不同的多项式分别计入。",
+      "quantifiers": "对每阶 n 单独使用其完整的符号向量集合。随 n 变化的是向量长度，给定 n 后每个向量都进入相同权重的总体。",
+      "scope_and_credit": "原文按多项式计例外，均匀表述是同一比率的概率读法。每阶边际分布足够，固定目标没有指定跨阶耦合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "模等于一时开球判定为假。例如一加 z 的根为负一，开盘计零，闭盘计一，故边界差异确实可发生。",
+      "clause": "open-disk-multiplicity",
+      "conclusion": "过滤后根多重集的基数给出严格开盘的复根总数。每个球内重根按其重数贡献，球外和圆周根贡献零。",
+      "definitions": "复数到零的度量距离等于模长。Metric.ball 的成员条件是距离小于半径，Multiset.filter 保留每个合格根的原有重数。",
+      "dependencies": "Mathlib 的 Polynomial.roots 表示根多重集，Multiset.filter 保持重数。显式 Classical.propDecidable 只为集合筛选提供判定实例。",
+      "hypotheses": "多项式系数虽限制为实符号，但计算根所用的域是复数。末项系数非零保证 Polynomial.roots 牵涉的是非零多项式的有限根多重集。",
+      "nonvacuity": "次数固定为 n 的复多项式有 n 个按重数计的根。所以过滤在有明确定义的有限多重集上进行，即使某试样结果为零也有数学内容。",
+      "quantifiers": "先固定 n 和完整符号向量，再对所得复多项式根多重集里的各次出现判断开球成员资格。筛根过程在每个向量内分开执行。",
+      "scope_and_credit": "严格小于一有印本随后句子的直接依据。Yakir 的内侧 Jensen 割线给出严格开盘计数的下界，外侧割线给出其上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 实数零除法使 n 等于零的值有定义。自然数 atTop 中 n 至少为一最终成立，所以该有限前缀不影响方向或极限。",
+      "clause": "degree-normalization",
+      "conclusion": "把原文的 n/2 加次线性偏差除以 n 后得到以二分之一为中心的根数比例。Lean 直接把这个实数商送入偏差判定。",
+      "definitions": "多重集基数和自然数 n 先转为实数，所得实数除法精确表示根数比例。归一化的分母是最高指数 n，即多项式的实际次数。",
+      "dependencies": "使用 Mathlib 的 Multiset.card、自然数到实数的强制转换与实数除法。自然数 atTop 的最终正性连接文字的正整数范围。",
+      "hypotheses": "对正 n 分母严格为正。每个系数向量的最高次系数为正负一，因此用 n 归一化对所有样本采用同一次数。",
+      "nonvacuity": "正 n 时比例在零和一之间。次数一且根位于圆周的试样给出零，减去二分之一后出现实际可检测的偏差。",
+      "quantifiers": "在每一个正整数 n 和每一个符号向量内计算根数后，先除以同一个 n。这个商随后用于判断固定误差阈值。",
+      "scope_and_credit": "Erdős 用次数 n 归一化。Yakir 用 m 个系数并以 m/2 为中心，取 m=n+1 后平移半个根，对比例极限消失。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "偏差恰等于 η 时计入例外。η 等于零会使各阶的事件成为整个样本空间，所以 0<η 这一前提影响命题真值。",
+      "clause": "fixed-positive-tolerance",
+      "conclusion": "有限筛选所收集的正是偏离二分之一至少 η 的试样。以严格大于描述依概率时，用半阈值包含该事件，故两种阈值写法等价。",
+      "definitions": "abs 作用于实数根比例减去实数二分之一。Lean 中 η 小于等于绝对值和题面绝对值大于等于 η 是同一个比较。",
+      "dependencies": "用实数的有序结构、abs、精确分数 1 / 2 和符号向量类型。全称正阈值作用域与筛条件一起决定最终极限。",
+      "hypotheses": "η 的实数域与严格正性由外层全称蕴含规定。原问题未给定一个误差常数，故允许每一个固定的正阈值。",
+      "nonvacuity": "η 取二分之一且 n 取一时，每个符号多项式的根在圆周上，开盘比例为零，四个向量均满足等号并计入例外。",
+      "quantifiers": "目标首行在 Tendsto 外绑定所有实数 η 并要求 0<η。给定 η 后，在每个 n 的每一个符号向量上使用同一阈值。",
+      "scope_and_credit": "这是把 Erdős 的小 o 根数偏差展开成可逐阈值检查的事件。外部定量误差足以证明此条件，目标只要求每个固定阈值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "筛选为空时比例为零，筛选得到全集时比例为一。分母对 n 等于零也是二，故概率层面的分母始终有效。",
+      "clause": "exceptional-proportion",
+      "conclusion": "目标的 Tendsto 输入是各阶例外多项式数除以总多项式数。因为二的 n+1 次方是二的 n 次方两倍，两种小 o 尺度等价。",
+      "definitions": "Finset.filter 在有限全集上保留满足谓词的向量。其基数除以二的 n+1 次实数幂等于均匀分布下的例外概率。",
+      "dependencies": "有限函数型的 Finset.univ、Finset.filter、Finset.card、经典判定实例及非零的实数幂足以定义整个比率。",
+      "hypotheses": "正负号编码既单射又覆盖原问的每个多项式。等权抽样使计数比即为概率。二的任何自然数幂严格为正。",
+      "nonvacuity": "次数一且阈值为二分之一时例外集合基数是四，比例为一。阈值大于二分之一时正次数的比例总在零至一之内，例外集合为空。",
+      "quantifiers": "对外层已固定的 η 及每个 n，遍及当阶的全部布尔向量，分别应用 bad 谓词得到该阶有限例外集合。",
+      "scope_and_credit": "原文针对多项式数量的例外率，概率术语适用于同一有限均匀样本。Yakir 的独立公平模型给每阶相同的样本权重。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "只有无穷多个任意大次数保持同一正比例下界才能产生否证。单个次数的例外比例为一仍与渐近趋零相容。",
+      "clause": "convergence-and-direction",
+      "conclusion": "证明该 Prop 就给每个阈值都趋零的肯定答案。其否定等价于存在固定正阈值及正比例下界，在任意截尾后仍至少达到一次该下界。",
+      "definitions": "Filter.atTop 是自然数无穷远滤子。nhds 给实数零的邻域滤子。Tendsto 将例外比例序列最终进入每一个零邻域写成极限。",
+      "dependencies": "Mathlib 的 Filter.Tendsto、自然数 atTop 及实数拓扑把最终量词封闭。比例非负，使零邻域条件可改写成单边概率上界。",
+      "hypotheses": "只需要每一阶的公平符号边际分布。n 的有限小值不会改变 atTop 结论，亦无对样本实现或耦合方式的自由参数。",
+      "nonvacuity": "全称范围包含正的一半、四分之一和更小阈值。小阈值的例外事件实际可有样本，因此极限条件有实质约束。",
+      "quantifiers": "对每个固定正 η 及每个正误差概率界 δ，存在 N，使所有 n≥N 的例外比例小于 δ。N 可以同时依赖 η 和 δ。",
+      "scope_and_credit": "固定命题回答印本式（V.2.2）后独立的严格开盘概率句。Yakir 完成书面肯定解答，本站证明方向仍由固定目标的正式回执确认。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "28100eb5bc44d62206ddd02df54b6d008f69f717f545f668c7d03a8a8c74e838",
+  "repository": "lean4human/L4H-20261214-015234-24DC-OpenUnitDiskRootFractionInProbability",
+  "reviewer_operation": "site-review-PkOcIe2PxzAqSn9b2PWC2rOFZogkYLs4NyOLCnl3sHA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原版在式（V.2.2）后另写严格开盘的弱子问。对每个固定 η>0，原句的统一 o(n) 误差界最终小于 ηn，故 η 例外数至多为 o(2^n)。反向取 η_j=1/j 并选递增 N_j，使 n≥N_j 时例外比例小于 1/j，再在 N_j≤n<N_(j+1) 采用该阈值。所得例外占比趋零，余下所有根数有统一 o(n) 偏差。因为总数 2^(n+1)=2·2^n，这与原文例外尺度等价。严格开盘、重数、次数和系数范围均得保留。肯定方向由 Yakir 的两侧 Jensen 界及系数个数换元给出完整书面论证。若形式化否证，则同样回答原弱问，具体表现为某固定正阈值下有正比例的偏差在任意大次数反复出现。1961 年原文明确说该结论尚未证明，故该来源的 open-question 分类成立。",
+  "source_digest": "99e6d2c929485cc181351e34fd89233ac5d3b80a523a1dba1bc9d8d5c99845a7",
+  "target_id": "proposition"
+}

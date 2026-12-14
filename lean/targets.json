@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "be3ee56e7313a7605963961bdf5527c89c532c1cc6fd4f2bf7ffa4935fa9d941",
-      "source": {
-        "revision": "91922caf70135f8b5d230e4ae14aff8f81acee2c",
-        "path": "README.md",
-        "sha256": "99e6d2c929485cc181351e34fd89233ac5d3b80a523a1dba1bc9d8d5c99845a7",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Some unsolved problems (1961), Section V, item 2, printed page 252, the sentence immediately after equation (V.2.2) that specifies the strict interior.",
-        "prior_credit": "Oren Yakir proved the probability estimate. The two Jensen bounds in his proof give convergence in probability for the strict interior."
-      },
       "reading": {
         "en": {
           "statement": "Let $R_n(P)$ count the complex roots of $P$ in the open unit disk $\\{z\\in\\mathbb C:|z|<1\\}$, with multiplicity. For every real $\\eta>0$, does the proportion of these polynomials satisfying\n$$\\left|\\frac{R_n(P)}{n}-\\frac12\\right|\\ge\\eta$$\ntend to zero as $n\\to\\infty$? Equivalently, does $R_n(P)/n$ converge in probability to $1/2$?",
@@ -35,7 +23,43 @@
           "title": "Erdős 问题 522：利特尔伍德多项式开单位圆盘根数的依概率收敛",
           "value": "以有限符号向量集合表示例外多项式的比例，并明确计数区域为单位圆盘的严格内部。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "排除圆周上的全部重根。偏差等于阈值的试样计入例外。Lean 允许次数零这个有限前缀，在自然数趋于无穷时最终只使用正次数。",
+        "correspondence": {
+          "conclusion": "所有固定正阈值下，根数除以次数后偏离二分之一至少该阈值的向量比例，均随次数趋于无穷而趋于零。",
+          "correspondence": "两个译文相同的公式经 KaTeX 渲染。Lean 的布尔编码、复数开球及多重集计数依次实现系数范围、严格边界和根重数。筛选基数除以全集基数实现均匀例外比例。",
+          "definitions": "每个正整数 n 的试样是 n+1 个正负一系数。将对应非零复多项式的根按重数过滤，保留到原点距离严格小于一的根。",
+          "hypotheses": "对每一阶使用完整的均匀符号立方体。误差 η 是任意固定正实数，其全称量词在次数极限之外。各次数间无额外概率模型假设。",
+          "reviewer": "site-review-PkOcIe2PxzAqSn9b2PWC2rOFZogkYLs4NyOLCnl3sHA",
+          "scope": "所审为 1114-048 的 weak 子问。式（V.2.2）主问要求同一嵌套序列上几乎处处收敛，现代索引采用闭盘。原版用明确的严格不等式另写概率子问。",
+          "source_statement": "Paul Erdős，1961 年原版印本第 252 页，第 V 节第 2 项，式（V.2.2）紧接的 Here I can not even prove 一句。它询问严格开盘内根数为次数的一半加次线性项是否除去占比趋于零的例外后成立。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib。闭盘强定律、径向极限定理和 Yakir 论文提供外部证明依据。题仓正式目标准入与固定候选的证明回执是本站验收依据。",
+        "domains": "次数为自然数，符号为 Fin (n+1) 上的布尔函数，根为复数，阈值、根比例、概率及极限是实数。",
+        "evidence": {
+          "audit_sha256": "0110e4d878038fe58f6191a0bad916e5347691f909bb8b03ce0ad5b5c77bc0fe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "28100eb5bc44d62206ddd02df54b6d008f69f717f545f668c7d03a8a8c74e838"
+        },
+        "nonvacuity": "每阶都有二的 n+1 次方个系数向量且全都给非零多项式。次数一的圆周根和阈值二分之一给真实的例外样本。",
+        "preparer": "site-publication-91922caf70135f8b5d230e4ae14aff8f81acee2c",
+        "reviewer": "site-review-PkOcIe2PxzAqSn9b2PWC2rOFZogkYLs4NyOLCnl3sHA",
+        "source_sha256": "99e6d2c929485cc181351e34fd89233ac5d3b80a523a1dba1bc9d8d5c99845a7",
+        "target_digest": "be3ee56e7313a7605963961bdf5527c89c532c1cc6fd4f2bf7ffa4935fa9d941"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some unsolved problems (1961), Section V, item 2, printed page 252, the sentence immediately after equation (V.2.2) that specifies the strict interior.",
+        "path": "README.md",
+        "prior_credit": "Oren Yakir proved the probability estimate. The two Jensen bounds in his proof give convergence in probability for the strict interior.",
+        "revision": "91922caf70135f8b5d230e4ae14aff8f81acee2c",
+        "sha256": "99e6d2c929485cc181351e34fd89233ac5d3b80a523a1dba1bc9d8d5c99845a7"
+      },
+      "state": "ready",
+      "target_digest": "be3ee56e7313a7605963961bdf5527c89c532c1cc6fd4f2bf7ffa4935fa9d941"
     }
   }
 }
